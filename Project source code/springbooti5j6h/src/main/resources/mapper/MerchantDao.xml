@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.MerchantDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.MerchantEntity" id="merchantMap">
+        <result property="merchantName" column="merchant_name"/>
+        <result property="merchantAccount" column="merchant_account"/>
+        <result property="password" column="password"/>
+        <result property="gender" column="gender"/>
+        <result property="avatar" column="avatar"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="money" column="money"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.MerchantVO" >
+		SELECT * FROM merchant  merchant         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.MerchantVO" >
+		SELECT  merchant.* FROM merchant  merchant 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.MerchantView" >
+
+		SELECT  merchant.* FROM merchant  merchant 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.MerchantView" >
+		SELECT * FROM merchant  merchant <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

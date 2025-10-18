@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.SecondHandBookDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.SecondHandBookEntity" id="secondHandBookMap">
+        <result property="bookNumber" column="book_number"/>
+        <result property="bookTitle" column="book_title"/>
+        <result property="bookCover" column="book_cover"/>
+        <result property="bookAuthor" column="book_author"/>
+        <result property="bookCategory" column="book_category"/>
+        <result property="bookIntroduction" column="book_introduction"/>
+        <result property="bookCondition" column="book_condition"/>
+        <result property="publisher" column="publisher"/>
+        <result property="listingDate" column="listing_date"/>
+        <result property="merchantAccount" column="merchant_account"/>
+        <result property="merchantName" column="merchant_name"/>
+        <result property="price" column="price"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.SecondHandBookVO" >
+		SELECT * FROM second_hand_book  second_hand_book         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.SecondHandBookVO" >
+		SELECT  second_hand_book.* FROM second_hand_book  second_hand_book 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.SecondHandBookView" >
+
+		SELECT  second_hand_book.* FROM second_hand_book  second_hand_book 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.SecondHandBookView" >
+		SELECT * FROM second_hand_book  second_hand_book <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
